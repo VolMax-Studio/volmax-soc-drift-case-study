@@ -17,7 +17,7 @@ A bounded synthetic study of one evidence problem: whether recorded quantities t
 
 ## Decision rule
 
-A three-valued rule (PASS / FAIL / INDETERMINATE) propagates the declared offset bound to a drift interval and compares it with the ±5% tolerance taken from the published criterion. If the interval straddles the tolerance, the rule abstains.
+A three-valued rule (PASS / FAIL / INDETERMINATE) propagates the declared offset bound to a drift interval and compares it with the ±5% tolerance taken from the published criterion. The rule abstains (INDETERMINATE) whenever the admissible interval supports both a passing and a failing outcome, that is, whenever it overlaps both the inside and the outside of the tolerance.
 
 ## Results within the declared model
 

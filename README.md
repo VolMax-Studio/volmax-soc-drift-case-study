@@ -16,13 +16,13 @@ If those quantities all depend on the same current measurement, does their agree
 
 In a deliberately small synthetic model, **no**. A small, unnoticed current-sensor offset can leave every recorded quantity looking consistent while the true drift is inside tolerance in one case and outside it in another. From the recorded evidence alone, the two cases cannot be told apart.
 
-The study therefore frames the qualification decision as one with three outcomes, **PASS, FAIL or INDETERMINATE**, instead of forcing a verdict the evidence cannot support. The point is a narrow one about evidence sufficiency, not a new way to estimate SOC.
+The study therefore frames the qualification decision as one with three outcomes, **PASS, FAIL or INDETERMINATE**, instead of forcing a verdict the evidence cannot support. The rule abstains (INDETERMINATE) whenever the admissible interval supports both a passing and a failing outcome. The point is a narrow one about evidence sufficiency, not a new way to estimate SOC.
 
 ![Shared measurement dependency](assets/fig2-shared-measurement-dependency.png)
 
 ## Independent review at a glance
 
-The synthetic study was reviewed adversarially in a separate session, with separately written implementations. The review disposition is **PASS_WITH_LIMITATIONS**.
+The synthetic study was reviewed adversarially. The review was **AI-assisted** and conducted in a separate session from the pilot, with separately written implementations. It was not blind and is not human certification. The review disposition is **PASS_WITH_LIMITATIONS**.
 
 ![Independent review results and limits](assets/fig3-independent-review-results.png)
 
@@ -51,15 +51,13 @@ The full list is in [LIMITATIONS.md](LIMITATIONS.md).
 
 Commissioning, factory and site acceptance tests, due diligence and asset-owner reviews all rely on recorded evidence. This case study is a reminder to ask which measurements are actually independent before treating agreement as confirmation. See [INDUSTRIAL_RELEVANCE.md](INDUSTRIAL_RELEVANCE.md) and [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md).
 
-## Potential independent technical verification services
+## Independent Technical Evidence Review
 
-VolMax Studio Lab is exploring independent technical review of BESS evidence. Possible scope, offered as a direction and not as a validated commercial service:
+VolMax Studio Lab offers focused technical investigations of measurement dependencies, numerical consistency, verification logic and the evidence supporting engineering performance claims.
 
-- review of whether acceptance-test evidence can support the decision it is used for;
-- identification of shared measurement dependencies in SOC, energy and power evidence;
-- adversarial checking of verification scripts and decision rules.
+Engagements are individually scoped according to available data, technical requirements and verification objectives. No accreditation, certification or industrial validation is claimed.
 
-No accreditation, certification or commercially validated capability is claimed. For enquiries: [www.volmax-studio.rs](https://www.volmax-studio.rs) · volmax.core@gmail.com.
+For technical collaboration and project enquiries: [volmax.core@gmail.com](mailto:volmax.core@gmail.com) · [www.volmax-studio.rs](https://www.volmax-studio.rs)
 
 ## Repository contents
 

@@ -11,8 +11,8 @@ A published BESS qualification test for SOC drift and energy management under co
 ## What was done
 
 1. A small synthetic 24-hour model was built with a normalised charge-accounting view of a battery under a combined mission profile.
-2. A three-valued decision rule (PASS / FAIL / INDETERMINATE) was applied to the recorded evidence under a declared bound on current-sensor offset.
-3. The work was reviewed adversarially in a separate session, with separately written implementations, including reviewer-designed counterexamples and seeded code defects.
+2. A three-valued decision rule (PASS / FAIL / INDETERMINATE) was applied to the recorded evidence under a declared bound on current-sensor offset. The rule abstains whenever the admissible interval supports both a passing and a failing outcome.
+3. The work was reviewed adversarially (AI-assisted review, separate session, separately written implementations), including reviewer-designed counterexamples and seeded code defects.
 
 ## What was found
 
