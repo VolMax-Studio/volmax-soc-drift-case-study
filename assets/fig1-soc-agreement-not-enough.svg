@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t1 d1" font-family="Inter, Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<title id="t1">When SOC Agreement Is Not Enough</title>
+<desc id="d1">Conceptual diagram: identical recorded evidence (measured current, BMS SOC estimate, energy balance) is compatible with a case where true drift is inside tolerance and a case where a small unnoticed current offset puts true drift outside tolerance.</desc>
+<rect width="1200" height="630" fill="#0c1726"/>
+<text x="50" y="44" font-size="14" font-weight="700" fill="#54d3ed" letter-spacing="1">VOLMAX STUDIO LAB  /  CASE STUDY</text>
+<text x="50" y="96" font-size="38" font-weight="700" fill="#f2f6fa">When SOC Agreement Is Not Enough</text>
+<text x="50" y="128" font-size="18" fill="#aabed0">Several recorded quantities can agree and still share one error source</text>
+
+<rect x="50" y="165" width="380" height="300" rx="12" fill="#16283b"/>
+<text x="75" y="198" font-size="15" font-weight="700" fill="#54d3ed">RECORDED EVIDENCE</text>
+<rect x="75" y="215" width="330" height="50" rx="8" fill="#0f1f31"/>
+<text x="92" y="246" font-size="17" fill="#f2f6fa">Measured current</text>
+<text x="388" y="246" font-size="14" font-weight="700" fill="#58cfa1" text-anchor="end">consistent</text>
+<rect x="75" y="277" width="330" height="50" rx="8" fill="#0f1f31"/>
+<text x="92" y="308" font-size="17" fill="#f2f6fa">BMS SOC estimate</text>
+<text x="388" y="308" font-size="14" font-weight="700" fill="#58cfa1" text-anchor="end">consistent</text>
+<rect x="75" y="339" width="330" height="50" rx="8" fill="#0f1f31"/>
+<text x="92" y="370" font-size="17" fill="#f2f6fa">Energy balance</text>
+<text x="388" y="370" font-size="14" font-weight="700" fill="#58cfa1" text-anchor="end">consistent</text>
+<text x="240" y="424" font-size="15" fill="#aabed0" text-anchor="middle">The records alone cannot tell the</text>
+<text x="240" y="446" font-size="15" fill="#aabed0" text-anchor="middle">two cases on the right apart</text>
+
+<g stroke="#aabed0" stroke-width="2" fill="none">
+<path d="M430 315 H475 M475 232 V398 M475 232 H512 M475 398 H512"/>
+</g>
+<path d="M520 232 l-10 -6 v12 z" fill="#aabed0"/>
+<path d="M520 398 l-10 -6 v12 z" fill="#aabed0"/>
+
+<rect x="520" y="165" width="630" height="135" rx="12" fill="#16283b"/>
+<text x="545" y="195" font-size="14" font-weight="700" fill="#54d3ed">CASE A</text>
+<text x="545" y="225" font-size="18" font-weight="700" fill="#f2f6fa">Sensor error negligible</text>
+<text x="545" y="252" font-size="15" fill="#aabed0">True drift inside tolerance</text>
+<text x="545" y="279" font-size="15" font-weight="700" fill="#58cfa1">Correct verdict: PASS</text>
+<rect x="915" y="215" width="120" height="40" fill="#58cfa1" fill-opacity="0.18" stroke="#58cfa1" stroke-width="1.5"/>
+<text x="975" y="207" font-size="13" fill="#58cfa1" text-anchor="middle">±5% tolerance</text>
+<rect x="830" y="231" width="295" height="8" rx="4" fill="#34485d"/>
+<circle cx="975" cy="235" r="10" fill="#58cfa1"/>
+<text x="977" y="280" font-size="12" fill="#aabed0" text-anchor="middle">true drift (unobservable)</text>
+
+<rect x="520" y="330" width="630" height="135" rx="12" fill="#16283b"/>
+<text x="545" y="360" font-size="14" font-weight="700" fill="#54d3ed">CASE B</text>
+<text x="545" y="390" font-size="18" font-weight="700" fill="#f2f6fa">Small unnoticed offset</text>
+<text x="545" y="417" font-size="15" fill="#aabed0">True drift outside tolerance</text>
+<text x="545" y="444" font-size="15" font-weight="700" fill="#f48785">Correct verdict: FAIL</text>
+<rect x="915" y="380" width="120" height="40" fill="#58cfa1" fill-opacity="0.18" stroke="#58cfa1" stroke-width="1.5"/>
+<text x="975" y="372" font-size="13" fill="#58cfa1" text-anchor="middle">±5% tolerance</text>
+<rect x="830" y="396" width="295" height="8" rx="4" fill="#34485d"/>
+<circle cx="1090" cy="400" r="10" fill="#f48785"/>
+<text x="977" y="445" font-size="12" fill="#aabed0" text-anchor="middle">true drift (unobservable)</text>
+
+<text x="600" y="512" font-size="22" font-weight="700" fill="#f2f6fa" text-anchor="middle">Agreement between measurement-dependent estimates</text>
+<text x="600" y="542" font-size="22" font-weight="700" fill="#f2f6fa" text-anchor="middle">is not independent evidence of accuracy.</text>
+<line x1="50" y1="580" x2="1150" y2="580" stroke="#34485d" stroke-width="1"/>
+<text x="50" y="606" font-size="13" fill="#aabed0">Conceptual illustration of a bounded synthetic case study. Not NVIDIA qualification, certification or industrial validation.</text>
+</svg>

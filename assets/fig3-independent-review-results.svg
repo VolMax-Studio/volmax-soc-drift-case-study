@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="t3 d3" font-family="Inter, Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<title id="t3">Independent review: results and limits</title>
+<desc id="d3">Summary of an AI-assisted independent review in a separate session: 17 findings, 42 reviewer-designed probes of the decision rule (32 correct PASS, 8 false PASS, 1 false FAIL, 1 abstention), 16 of 19 seeded code defects detected, and the disposition PASS_WITH_LIMITATIONS with a list of items not demonstrated.</desc>
+<rect width="1200" height="780" fill="#0c1726"/>
+<text x="50" y="44" font-size="14" font-weight="700" fill="#54d3ed" letter-spacing="1">VOLMAX STUDIO LAB  /  CASE STUDY</text>
+<text x="50" y="94" font-size="36" font-weight="700" fill="#f2f6fa">Independent review: results and limits</text>
+<text x="50" y="126" font-size="18" fill="#aabed0">AI-assisted review in a separate session, with separately written implementations</text>
+
+<rect x="50" y="165" width="620" height="455" rx="12" fill="#16283b"/>
+<text x="75" y="200" font-size="15" font-weight="700" fill="#54d3ed">REVIEW RESULTS</text>
+
+<text x="75" y="242" font-size="17" font-weight="700" fill="#f2f6fa">17 findings recorded</text>
+<rect x="75" y="254" width="95.3" height="26" fill="#f48785"/>
+<rect x="170.3" y="254" width="190.6" height="26" fill="#f4c96c"/>
+<rect x="360.9" y="254" width="127.1" height="26" fill="#54d3ed"/>
+<rect x="488" y="254" width="127.1" height="26" fill="#6b7f93"/>
+<text x="75" y="304" font-size="13" fill="#aabed0"><tspan fill="#f2f6fa">0 critical</tspan> · <tspan fill="#f48785">3 major</tspan> · <tspan fill="#f4c96c">6 moderate</tspan> · <tspan fill="#54d3ed">4 minor</tspan> · <tspan fill="#9fb0c0">4 informational</tspan></text>
+
+<text x="75" y="352" font-size="17" font-weight="700" fill="#f2f6fa">42 reviewer-designed probes of the rule</text>
+<rect x="75" y="364" width="411.4" height="26" fill="#58cfa1"/>
+<rect x="486.4" y="364" width="102.9" height="26" fill="#f48785"/>
+<rect x="589.3" y="364" width="12.9" height="26" fill="#f4c96c"/>
+<rect x="602.2" y="364" width="12.9" height="26" fill="#54d3ed"/>
+<text x="75" y="414" font-size="13" fill="#aabed0"><tspan fill="#58cfa1">32 correct PASS</tspan> · <tspan fill="#f48785">8 false PASS</tspan> · <tspan fill="#f4c96c">1 false FAIL</tspan> · <tspan fill="#54d3ed">1 abstention</tspan></text>
+
+<text x="75" y="462" font-size="17" font-weight="700" fill="#f2f6fa">Seeded code defects: 16 of 19 detected</text>
+<rect x="75" y="474" width="454.7" height="26" fill="#58cfa1"/>
+<rect x="529.7" y="474" width="85.3" height="26" fill="#f48785"/>
+<text x="75" y="524" font-size="13" fill="#aabed0"><tspan fill="#58cfa1">16 detected</tspan> · <tspan fill="#f48785">3 survived all recorded controls</tspan></text>
+
+<line x1="75" y1="550" x2="645" y2="550" stroke="#34485d" stroke-width="1"/>
+<text x="75" y="578" font-size="14" fill="#aabed0">The review's separate implementation reproduced the</text>
+<text x="75" y="598" font-size="14" fill="#aabed0">original outputs exactly, within the declared model.</text>
+
+<rect x="700" y="165" width="450" height="455" rx="12" fill="#16283b"/>
+<text x="725" y="200" font-size="15" font-weight="700" fill="#54d3ed">DISPOSITION</text>
+<rect x="725" y="215" width="400" height="56" rx="10" fill="#f4c96c" fill-opacity="0.15" stroke="#f4c96c" stroke-width="1.5"/>
+<text x="925" y="251" font-size="22" font-weight="700" fill="#f4c96c" text-anchor="middle">PASS_WITH_LIMITATIONS</text>
+<text x="725" y="312" font-size="15" font-weight="700" fill="#f2f6fa">Not demonstrated</text>
+<text x="725" y="345" font-size="16" fill="#f2f6fa"><tspan fill="#f48785">×</tspan>  SOC drift detection</text>
+<text x="725" y="375" font-size="16" fill="#f2f6fa"><tspan fill="#f48785">×</tspan>  Cause identification</text>
+<text x="725" y="405" font-size="16" fill="#f2f6fa"><tspan fill="#f48785">×</tspan>  Novelty</text>
+<text x="725" y="435" font-size="16" fill="#f2f6fa"><tspan fill="#f48785">×</tspan>  Industrial applicability</text>
+<text x="725" y="465" font-size="16" fill="#f2f6fa"><tspan fill="#f48785">×</tspan>  NVIDIA Test 11 compliance</text>
+<line x1="725" y1="492" x2="1125" y2="492" stroke="#34485d" stroke-width="1"/>
+<text x="725" y="522" font-size="15" font-weight="700" fill="#f2f6fa">Outside the declared model</text>
+<text x="725" y="548" font-size="14" fill="#aabed0">False PASS and false FAIL outcomes</text>
+<text x="725" y="568" font-size="14" fill="#aabed0">were found, so the rule is not shown</text>
+<text x="725" y="588" font-size="14" fill="#aabed0">to be robust beyond its assumptions.</text>
+
+<text x="50" y="662" font-size="15" font-weight="700" fill="#f2f6fa">Conditional arithmetic held; robustness beyond the model was not demonstrated.</text>
+<text x="50" y="688" font-size="13" fill="#aabed0">Separate implementations, but not a blind review and not human certification. Counts describe selected reviewer-designed cases,</text>
+<text x="50" y="707" font-size="13" fill="#aabed0">not field failure rates.</text>
+<line x1="50" y1="730" x2="1150" y2="730" stroke="#34485d" stroke-width="1"/>
+<text x="50" y="756" font-size="13" fill="#aabed0">Bounded synthetic case study. Not NVIDIA qualification, certification or industrial validation.</text>
+</svg>
