@@ -2,77 +2,32 @@
 
 *An independently reviewed synthetic investigation into the limitations of shared-sensor evidence.*
 
-> **Status: release candidate, not yet approved for public visibility.** Findings, limits and withheld material are described below and in [RELEASE_CLEARANCE.md](RELEASE_CLEARANCE.md).
+> **Status:** private release candidate, awaiting owner approval.
 
-![When SOC Agreement Is Not Enough](assets/fig1-soc-agreement-not-enough.png)
+![When SOC Agreement Is Not Enough](assets/fig1-measurement-dependency.png)
 
-## The question
+## The problem
 
-A battery energy storage system (BESS) qualification test may require that net state-of-charge (SOC) drift stays inside a tolerance. The evidence for that is often a set of recorded quantities: measured current, the BMS SOC estimate and an energy balance.
+A BESS acceptance test may ask that net state-of-charge (SOC) drift stay inside a tolerance. The evidence is usually recorded quantities: measured current, a BMS SOC estimate and an energy balance. If they all depend on one current sensor, their agreement says little about accuracy. A constant offset appears in every one of them and integrates into drift.
 
-If those quantities all depend on the same current measurement, does their agreement prove that drift is within tolerance?
+## What an engineer can take from it
 
-## What this case study shows
+- Agreement between outputs that share a sensor checks arithmetic consistency, not accuracy.
+- A constant current offset δ integrates to ΔSOC = δ · T / C_usable, so it grows with time and with smaller usable capacity.
+- PASS is justified only if the whole uncertainty interval is inside the tolerance. If the interval overlaps the boundary, INDETERMINATE is the honest result.
+- "Excluding declared DR events" can be read several ways, and on the same data they can give different verdicts.
+- A control suite can pass completely and still be unable to detect a changed capacity normalisation, integration rule or reserve threshold.
 
-In a deliberately small synthetic model, **no**. A small, unnoticed current-sensor offset can leave every recorded quantity looking consistent while the true drift is inside tolerance in one case and outside it in another. From the recorded evidence alone, the two cases cannot be told apart.
-
-The study therefore frames the qualification decision as one with three outcomes, **PASS, FAIL or INDETERMINATE**, instead of forcing a verdict the evidence cannot support. The rule abstains (INDETERMINATE) whenever the admissible interval supports both a passing and a failing outcome. The point is a narrow one about evidence sufficiency, not a new way to estimate SOC.
-
-![Shared measurement dependency](assets/fig2-shared-measurement-dependency.png)
-
-## Independent review at a glance
-
-The synthetic study was reviewed adversarially. The review was **AI-assisted** and conducted in a separate session from the pilot, with separately written implementations. It was not blind and is not human certification. The review disposition is **PASS_WITH_LIMITATIONS**.
-
-![Independent review results and limits](assets/fig3-independent-review-results.png)
-
-| Dimension | Review verdict |
-|---|---|
-| Evidence integrity | PASS_WITH_LIMITATIONS |
-| Implementation correctness | PASS_WITH_LIMITATIONS |
-| Scientific validity (narrow claim only) | PASS_WITH_LIMITATIONS |
-| Novelty | NOT_DEMONSTRATED |
-| Industrial applicability | NOT_DEMONSTRATED |
-
-Details: [EVIDENCE_SUMMARY.md](EVIDENCE_SUMMARY.md) and [REVIEW_STATUS.md](REVIEW_STATUS.md).
-
-## What this is not
-
-- Not a complete BESS verification, and not a new BMS.
-- Not a new SOC estimation method, and not a general theory of observability.
-- Not a demonstration of SOC drift *detection*, and not an identification of its causes.
-- Not a demonstration of industrial applicability or novelty.
-- Not a test of NVIDIA Test 11 compliance, and not endorsed by, affiliated with or certified by NVIDIA.
-- Not independently reproducible from this repository. Implementation and inputs are intentionally withheld.
-
-The full list is in [LIMITATIONS.md](LIMITATIONS.md).
-
-## Why it matters
-
-Commissioning, factory and site acceptance tests, due diligence and asset-owner reviews all rely on recorded evidence. This case study is a reminder to ask which measurements are actually independent before treating agreement as confirmation. See [INDUSTRIAL_RELEVANCE.md](INDUSTRIAL_RELEVANCE.md) and [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md).
+Each point is developed in [CASE_STUDY.md](CASE_STUDY.md), with the evidence, the affected decision and a recommended check. The section **Implications for Acceptance Test Design** maps every finding to a question and a verification step.
 
 ## Independent Technical Evidence Review
 
-VolMax Studio Lab offers focused technical investigations of measurement dependencies, numerical consistency, verification logic and the evidence supporting engineering performance claims.
+VolMax Studio Lab offers focused technical investigations of measurement dependencies, numerical consistency, verification logic and the evidence supporting engineering performance claims. Engagements are individually scoped. What a customer supplies and what is delivered is described in [CASE_STUDY.md](CASE_STUDY.md#7-a-scoped-evidence-review-engagement).
 
-Engagements are individually scoped according to available data, technical requirements and verification objectives. No accreditation, certification or industrial validation is claimed.
+Contact: [volmax.core@gmail.com](mailto:volmax.core@gmail.com) · [www.volmax-studio.rs](https://www.volmax-studio.rs)
 
-For technical collaboration and project enquiries: [volmax.core@gmail.com](mailto:volmax.core@gmail.com) · [www.volmax-studio.rs](https://www.volmax-studio.rs)
+## Scope and limits
 
-## Repository contents
+This is a bounded synthetic model reviewed by an AI-assisted, non-blind review (not human certification). It does not demonstrate SOC drift detection, novelty, industrial applicability or industrial validation, and it is not a test of NVIDIA Test 11 compliance. NVIDIA is cited only for a published criterion; no affiliation or endorsement is implied. Implementation, exact parameters and traces are withheld, so this repository is not a reproduction package. Full list: [CASE_STUDY.md](CASE_STUDY.md#8-scope-and-limits).
 
-| File | Purpose |
-|---|---|
-| [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md) | One-page summary |
-| [INDUSTRIAL_RELEVANCE.md](INDUSTRIAL_RELEVANCE.md) | Who may care and why, with limits |
-| [EVIDENCE_SUMMARY.md](EVIDENCE_SUMMARY.md) | Scope, assumptions and reviewed results |
-| [LIMITATIONS.md](LIMITATIONS.md) | What was not shown |
-| [REVIEW_STATUS.md](REVIEW_STATUS.md) | Review disposition and nature of the review |
-| [SOURCES.md](SOURCES.md) | External sources and attribution |
-| [RELEASE_CLEARANCE.md](RELEASE_CLEARANCE.md) | Disclosure inventory and release status |
-| `assets/` | Three figures, each as SVG and 2x PNG |
-| `SHA256SUMS` | Checksums of the files in this repository |
-
-## Disclaimer
-
-This repository summarises a bounded synthetic study. NVIDIA is mentioned only to identify a published qualification criterion that motivated the question; no affiliation, endorsement, accreditation or certification is implied. No open-source licence has been applied; the material is shared for reading, and all rights are reserved.
+No open-source licence has been applied. All rights reserved.
