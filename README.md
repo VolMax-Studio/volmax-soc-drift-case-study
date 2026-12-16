@@ -2,7 +2,7 @@
 
 *An independently reviewed synthetic investigation into the limitations of shared-sensor evidence.*
 
-> **Status:** private release candidate, awaiting owner approval.
+> **Status:** public research case study. Synthetic model, AI-assisted review, not an industrial validation.
 
 ![When SOC Agreement Is Not Enough](assets/fig1-measurement-dependency.png)
 
