@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="t1 d1" font-family="Inter, Helvetica, Arial, 'DejaVu Sans', sans-serif">
 <title id="t1">When SOC Agreement Is Not Enough</title>
-<desc id="d1">Architecture diagram: a constant current-sensor offset enters the charge count (A·h), the current-integrating part of the BMS SOC (a fraction) and the energy balance (Wh). The three errors have different units and scale factors but share one source, the integral of the offset, so cross-checks among them cannot isolate it. Drift relative to usable capacity grows linearly with time.</desc>
+<desc id="d1">Architecture diagram: a constant current-sensor offset enters the charge count (A·h), the current-integrating part of the BMS SOC (a fraction) and the energy balance (Wh). The three errors have different units and scale factors but share one source, the integral of the offset, so cross-checks confined to this chain cannot isolate it. Drift relative to usable capacity grows linearly with time.</desc>
 <rect width="1200" height="800" fill="#0c1726"/>
 <text x="50" y="44" font-size="14" font-weight="700" fill="#54d3ed" text-anchor="start" letter-spacing="1">VOLMAX STUDIO LAB  /  CASE STUDY</text>
 <text x="50" y="96" font-size="38" font-weight="700" fill="#f2f6fa" text-anchor="start" >When SOC Agreement Is Not Enough</text>
@@ -32,12 +32,13 @@
 <text x="898" y="431" font-size="15" font-weight="400" fill="#f4c96c" text-anchor="end" >error:  ∫ V(t) · δ dt</text>
 <path d="M920 207 H950 M920 309 H950 M920 411 H950 M950 207 V411 M950 309 H972" stroke="#aabed0" stroke-width="2" fill="none"/>
 <path d="M980 309 l-10 -6 v12 z" fill="#aabed0"/>
-<rect x="980" y="234" width="170" height="150" rx="12" fill="#16283b" stroke="#f4c96c" stroke-width="1.5" />
-<text x="1065" y="268" font-size="14" font-weight="700" fill="#f4c96c" text-anchor="middle" >COMMON CAUSE</text>
-<text x="1065" y="300" font-size="15" font-weight="400" fill="#f2f6fa" text-anchor="middle" >All three errors</text>
-<text x="1065" y="320" font-size="15" font-weight="400" fill="#f2f6fa" text-anchor="middle" >follow ∫ δ dt</text>
-<text x="1065" y="354" font-size="14" font-weight="700" fill="#f4c96c" text-anchor="middle" >Cross-checks</text>
-<text x="1065" y="373" font-size="14" font-weight="700" fill="#f4c96c" text-anchor="middle" >cannot isolate δ</text>
+<rect x="980" y="226" width="170" height="170" rx="12" fill="#16283b" stroke="#f4c96c" stroke-width="1.5" />
+<text x="1065" y="254" font-size="14" font-weight="700" fill="#f4c96c" text-anchor="middle" >COMMON CAUSE</text>
+<text x="1065" y="282" font-size="15" font-weight="400" fill="#f2f6fa" text-anchor="middle" >All three errors</text>
+<text x="1065" y="301" font-size="15" font-weight="400" fill="#f2f6fa" text-anchor="middle" >follow ∫ δ dt</text>
+<text x="1065" y="332" font-size="14" font-weight="700" fill="#f4c96c" text-anchor="middle" >Cross-checks inside</text>
+<text x="1065" y="350" font-size="14" font-weight="700" fill="#f4c96c" text-anchor="middle" >this chain cannot</text>
+<text x="1065" y="368" font-size="14" font-weight="700" fill="#f4c96c" text-anchor="middle" >isolate δ</text>
 <rect x="50" y="470" width="1100" height="250" rx="12" fill="#16283b" />
 <text x="75" y="497" font-size="14" font-weight="700" fill="#54d3ed" text-anchor="start" >WHAT THE ERROR LOOKS LIKE OVER TIME (illustrative, no study data)</text>
 <line x1="120" y1="510" x2="120" y2="675" stroke="#34485d" stroke-width="1"/>
@@ -51,7 +52,7 @@
 <text x="385" y="700" font-size="13" font-weight="400" fill="#54d3ed" text-anchor="middle" >idealised case: cross-check between outputs shows no inconsistency</text>
 <text x="700" y="530" font-size="17" font-weight="700" fill="#f2f6fa" text-anchor="start" >A constant offset integrates into drift</text>
 <text x="700" y="554" font-size="15" font-weight="400" fill="#54d3ed" text-anchor="start" >ΔSOC relative to usable capacity = δ · T / C_usable</text>
-<text x="700" y="576" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >Linear in time; inverse in usable capacity.</text>
+<text x="700" y="576" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >Linear in time; inverse in usable charge capacity.</text>
 <text x="700" y="598" font-size="13" font-weight="400" fill="#aabed0" text-anchor="start" >The BMS SOC error is δ · T / C_BMS. It differs from the</text>
 <text x="700" y="614" font-size="13" font-weight="400" fill="#aabed0" text-anchor="start" >above when the BMS capacity is not the usable capacity.</text>
 <text x="700" y="642" font-size="13" font-weight="400" fill="#aabed0" text-anchor="start" >Charge (A·h), SOC (fraction) and energy (Wh) differ in</text>
@@ -59,6 +60,6 @@
 <text x="700" y="674" font-size="13" font-weight="400" fill="#aabed0" text-anchor="start" >V · δ · T only if the voltage is constant.</text>
 <text x="700" y="704" font-size="14" font-weight="400" fill="#f4c96c" text-anchor="start" >Independent evidence has to come from outside this chain.</text>
 <line x1="50" y1="742" x2="1150" y2="742" stroke="#34485d" stroke-width="1"/>
-<text x="50" y="766" font-size="13" font-weight="400" fill="#aabed0" text-anchor="start" >Illustrative idealised case: constant offset δ. Real estimators also use voltage and temperature, so the dependency is partial.</text>
-<text x="50" y="786" font-size="13" font-weight="400" fill="#aabed0" text-anchor="start" >Not NVIDIA qualification, certification or industrial validation.</text>
+<text x="50" y="766" font-size="13" font-weight="400" fill="#aabed0" text-anchor="start" >Idealised case: constant offset δ, charge accounting, ideal normalised voltage (the energy formula is the general case). C_usable = usable charge capacity, A·h.</text>
+<text x="50" y="786" font-size="13" font-weight="400" fill="#aabed0" text-anchor="start" >Real systems may add other inputs, so the dependency must be established per system. Not NVIDIA qualification, certification or industrial validation.</text>
 </svg>

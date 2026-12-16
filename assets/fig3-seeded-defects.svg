@@ -20,9 +20,10 @@
 <text x="64" y="367" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >(bound not divided by</text>
 <text x="64" y="388" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >usable capacity)</text>
 <text x="304" y="304" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Survived all 17 original</text>
-<text x="304" y="325" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >controls. The controls compared</text>
-<text x="304" y="346" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >verdict labels, not interval</text>
-<text x="304" y="367" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >endpoints.</text>
+<text x="304" y="325" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >controls. Changed the interval</text>
+<text x="304" y="346" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >endpoints (narrower) but not</text>
+<text x="304" y="367" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >the verdicts. Controls compared</text>
+<text x="304" y="388" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >labels, not endpoints.</text>
 <text x="574" y="304" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Interval narrower than it should</text>
 <text x="574" y="325" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >be when usable capacity is below</text>
 <text x="574" y="346" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >the reference value. An</text>
@@ -36,11 +37,11 @@
 <text x="64" y="454" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >2. Integration rule changed</text>
 <text x="64" y="475" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >left-hand sum instead of</text>
 <text x="64" y="496" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >trapezoid</text>
-<text x="304" y="454" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Survived all 17 controls. The</text>
-<text x="304" y="475" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >effect on the real-data</text>
-<text x="304" y="496" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >reproduction was smaller than the</text>
-<text x="304" y="517" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >control tolerance. No wrong</text>
-<text x="304" y="538" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >verdict was observed.</text>
+<text x="304" y="454" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Survived all 17 controls.</text>
+<text x="304" y="475" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Changed the numerical</text>
+<text x="304" y="496" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >integration results in the</text>
+<text x="304" y="517" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >real-data reproduction slightly,</text>
+<text x="304" y="538" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >within the control tolerance.</text>
 <text x="574" y="454" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Could matter with coarse sampling</text>
 <text x="574" y="475" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >or fast power ramps such as</text>
 <text x="574" y="496" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >AI-load buffering.</text>
@@ -50,12 +51,15 @@
 <rect x="50" y="572" width="1100" height="150" rx="0" fill="#16283b" />
 <text x="64" y="604" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >3. Reserve threshold</text>
 <text x="64" y="625" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >shifted slightly</text>
-<text x="304" y="604" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Survived all 17 controls. No</text>
-<text x="304" y="625" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >control crosses the reserve</text>
-<text x="304" y="646" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >boundary.</text>
-<text x="574" y="604" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >De-prioritisation could start at a</text>
-<text x="574" y="625" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >SOC other than the declared one</text>
-<text x="574" y="646" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >while the drift check still passes.</text>
+<text x="304" y="604" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Survived all 17 controls.</text>
+<text x="304" y="625" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Changed the final SOC, the</text>
+<text x="304" y="646" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >delivered DR charge and the</text>
+<text x="304" y="667" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >discharged charge. No control</text>
+<text x="304" y="688" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >crosses the reserve boundary.</text>
+<text x="574" y="604" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >In other missions, de-prioritisation</text>
+<text x="574" y="625" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >could start at a SOC other than</text>
+<text x="574" y="646" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >the declared one while the</text>
+<text x="574" y="667" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >drift check still passes.</text>
 <text x="864" y="604" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >A case that crosses the reserve</text>
 <text x="864" y="625" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >boundary, asserting the SOC at</text>
 <text x="864" y="646" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >which the state transition occurs.</text>

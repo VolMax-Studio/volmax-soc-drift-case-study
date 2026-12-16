@@ -14,7 +14,7 @@ A BESS acceptance test may ask that net state-of-charge (SOC) drift stay inside 
 
 - Agreement between outputs that share a sensor checks consistency, not accuracy. Their errors differ in units and scale but share one source.
 - A constant current offset δ integrates to a drift of δ · T / C_usable relative to usable capacity. It grows with time and with smaller usable capacity, and it is larger than a SOC figure normalised by nominal capacity would show.
-- PASS is justified only if the whole uncertainty interval is inside the tolerance. If the interval overlaps the boundary, INDETERMINATE is the honest result.
+- Under the conservative bounded-error rule adopted in this study, PASS is justified only if the whole uncertainty interval is inside the tolerance, and INDETERMINATE is the supported result when it overlaps the boundary. This is the study's rule, not a universal industrial one, and the offset bound must be a justified bound, not just a datasheet accuracy figure.
 - "Excluding declared DR events" can be read several ways, and on the same data they can give different verdicts.
 - A control suite can pass completely and still be unable to detect a changed capacity normalisation, integration rule or reserve threshold.
 
@@ -28,6 +28,6 @@ Contact: [volmax.core@gmail.com](mailto:volmax.core@gmail.com) · [www.volmax-st
 
 ## Scope and limits
 
-This is a bounded synthetic model reviewed by an AI-assisted, non-blind review (not human certification). It does not demonstrate SOC drift detection, novelty, industrial applicability or industrial validation, and it is not a test of NVIDIA Test 11 compliance. NVIDIA is cited only for a published criterion; no affiliation or endorsement is implied. Implementation, exact parameters and traces are withheld, so this repository is not a reproduction package. Full list: [CASE_STUDY.md](CASE_STUDY.md#8-scope-and-limits).
+This is a bounded synthetic model reviewed by an AI-assisted, non-blind review (not human certification). Uncertainty propagation and conformity assessment are established metrology (JCGM 106:2012). It does not demonstrate SOC drift detection, novelty, industrial applicability or industrial validation, and it is not a test of NVIDIA Test 11 compliance. NVIDIA is cited only for a published criterion; no affiliation or endorsement is implied. Implementation, exact parameters and traces are withheld, so this repository is not a reproduction package. Full list: [CASE_STUDY.md](CASE_STUDY.md#8-scope-and-limits).
 
 No open-source licence has been applied. All rights reserved.
