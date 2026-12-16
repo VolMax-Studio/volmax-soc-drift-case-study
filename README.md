@@ -8,12 +8,12 @@
 
 ## The problem
 
-A BESS acceptance test may ask that net state-of-charge (SOC) drift stay inside a tolerance. The evidence is usually recorded quantities: measured current, a BMS SOC estimate and an energy balance. If they all depend on one current sensor, their agreement says little about accuracy. A constant offset appears in every one of them and integrates into drift.
+A BESS acceptance test may ask that net state-of-charge (SOC) drift stay inside a tolerance. The evidence is usually recorded quantities: measured current, a BMS SOC estimate and an energy balance. If they all depend on one current sensor, their agreement says little about accuracy. A constant offset enters every one of them, as charge in A·h, as a SOC fraction and as energy in Wh. The errors differ in unit and scale, but they share one cause and integrate into drift together.
 
 ## What an engineer can take from it
 
-- Agreement between outputs that share a sensor checks arithmetic consistency, not accuracy.
-- A constant current offset δ integrates to ΔSOC = δ · T / C_usable, so it grows with time and with smaller usable capacity.
+- Agreement between outputs that share a sensor checks consistency, not accuracy. Their errors differ in units and scale but share one source.
+- A constant current offset δ integrates to a drift of δ · T / C_usable relative to usable capacity. It grows with time and with smaller usable capacity, and it is larger than a SOC figure normalised by nominal capacity would show.
 - PASS is justified only if the whole uncertainty interval is inside the tolerance. If the interval overlaps the boundary, INDETERMINATE is the honest result.
 - "Excluding declared DR events" can be read several ways, and on the same data they can give different verdicts.
 - A control suite can pass completely and still be unable to detect a changed capacity normalisation, integration rule or reserve threshold.

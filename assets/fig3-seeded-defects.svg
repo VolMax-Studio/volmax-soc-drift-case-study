@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="t3 d3" font-family="Inter, Helvetica, Arial, 'DejaVu Sans', sans-serif">
 <title id="t3">Weaknesses in the test procedure: three deliberately seeded defects</title>
-<desc id="d3">Table of three deliberately seeded defects, inserted by a reviewer into a copy of the code, that survived all original controls: capacity normalisation removed from the interval half-width, a different integration rule, and a shifted reserve threshold. Each row gives what it changes, the consequence for the decision and the missing test coverage. They are not defects found in the original implementation.</desc>
+<desc id="d3">Table of three deliberately seeded defects, inserted by a reviewer into a copy of the code, that survived all original controls: capacity normalisation removed from the interval half-width, a different integration rule, and a shifted reserve threshold. Each row separates what the mutation test observed from the potential consequence under other conditions, which was not observed, and gives the missing test coverage. They are not defects found in the original implementation.</desc>
 <rect width="1200" height="860" fill="#0c1726"/>
 <text x="50" y="44" font-size="14" font-weight="700" fill="#54d3ed" text-anchor="start" letter-spacing="1">VOLMAX STUDIO LAB  /  CASE STUDY</text>
 <text x="50" y="96" font-size="36" font-weight="700" fill="#f2f6fa" text-anchor="start" >Weaknesses in the test procedure</text>
@@ -10,58 +10,55 @@
 <text x="600" y="203" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="middle" >A reviewer inserted each one into a copy of the pilot code to test whether the pilot&#x27;s own controls would notice.</text>
 <rect x="50" y="236" width="1100" height="36" rx="6" fill="#16283b" />
 <text x="64" y="259" font-size="13" font-weight="700" fill="#54d3ed" text-anchor="start" >SEEDED DEFECT</text>
-<text x="304" y="259" font-size="13" font-weight="700" fill="#54d3ed" text-anchor="start" >WHAT IT CHANGES</text>
-<text x="574" y="259" font-size="13" font-weight="700" fill="#54d3ed" text-anchor="start" >CONSEQUENCE FOR THE DECISION</text>
+<text x="304" y="259" font-size="13" font-weight="700" fill="#54d3ed" text-anchor="start" >OBSERVED IN MUTATION TEST</text>
+<text x="574" y="259" font-size="13" font-weight="700" fill="#54d3ed" text-anchor="start" >POTENTIAL, NOT OBSERVED</text>
 <text x="864" y="259" font-size="13" font-weight="700" fill="#54d3ed" text-anchor="start" >MISSING TEST COVERAGE</text>
 <rect x="50" y="272" width="1100" height="150" rx="0" fill="#16283b" />
 <text x="64" y="304" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >1. Capacity normalisation</text>
 <text x="64" y="325" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >removed from the interval</text>
 <text x="64" y="346" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >half-width</text>
-<text x="304" y="304" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >The offset bound is converted</text>
-<text x="304" y="325" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >to a drift interval without</text>
-<text x="304" y="346" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >dividing by usable capacity.</text>
-<text x="574" y="304" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >The interval is too narrow when</text>
-<text x="574" y="325" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >usable capacity is below the</text>
-<text x="574" y="346" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >reference used. A case that should</text>
-<text x="574" y="367" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >be INDETERMINATE is reported as</text>
-<text x="574" y="388" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >PASS.</text>
-<text x="864" y="304" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >Controls compared verdict labels,</text>
-<text x="864" y="325" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >never interval endpoints.</text>
-<text x="864" y="346" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >Needed: a hand-calculated width</text>
-<text x="864" y="367" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >check with usable capacity</text>
-<text x="864" y="388" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >different from the nominal.</text>
+<text x="64" y="367" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >(bound not divided by</text>
+<text x="64" y="388" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >usable capacity)</text>
+<text x="304" y="304" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Survived all 17 original</text>
+<text x="304" y="325" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >controls. The controls compared</text>
+<text x="304" y="346" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >verdict labels, not interval</text>
+<text x="304" y="367" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >endpoints.</text>
+<text x="574" y="304" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Interval narrower than it should</text>
+<text x="574" y="325" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >be when usable capacity is below</text>
+<text x="574" y="346" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >the reference value. An</text>
+<text x="574" y="367" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >INDETERMINATE case could then</text>
+<text x="574" y="388" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >be reported as PASS.</text>
+<text x="864" y="304" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >A hand-calculated interval</text>
+<text x="864" y="325" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >width check, with usable</text>
+<text x="864" y="346" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >capacity different from</text>
+<text x="864" y="367" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >the nominal.</text>
 <rect x="50" y="422" width="1100" height="150" rx="0" fill="#12212f" />
 <text x="64" y="454" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >2. Integration rule changed</text>
 <text x="64" y="475" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >left-hand sum instead of</text>
 <text x="64" y="496" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >trapezoid</text>
-<text x="304" y="454" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Measured current is integrated</text>
-<text x="304" y="475" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >into charge with a different</text>
-<text x="304" y="496" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >numerical rule.</text>
-<text x="574" y="454" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Negligible on slowly varying</text>
-<text x="574" y="475" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >1-minute data, so no wrong</text>
-<text x="574" y="496" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >verdict appeared. It would matter</text>
-<text x="574" y="517" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >with coarse sampling or fast</text>
-<text x="574" y="538" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >power ramps such as AI buffering.</text>
-<text x="864" y="454" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >The control tolerance was wider</text>
-<text x="864" y="475" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >than the effect. Needed: a</text>
-<text x="864" y="496" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >tolerance derived from the</text>
-<text x="864" y="517" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >required accuracy, and a ramped</text>
-<text x="864" y="538" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >input where the rules differ.</text>
+<text x="304" y="454" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Survived all 17 controls. The</text>
+<text x="304" y="475" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >effect on the real-data</text>
+<text x="304" y="496" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >reproduction was smaller than the</text>
+<text x="304" y="517" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >control tolerance. No wrong</text>
+<text x="304" y="538" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >verdict was observed.</text>
+<text x="574" y="454" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Could matter with coarse sampling</text>
+<text x="574" y="475" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >or fast power ramps such as</text>
+<text x="574" y="496" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >AI-load buffering.</text>
+<text x="864" y="454" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >A tolerance derived from the</text>
+<text x="864" y="475" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >required accuracy, and a ramped</text>
+<text x="864" y="496" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >input where the two rules differ.</text>
 <rect x="50" y="572" width="1100" height="150" rx="0" fill="#16283b" />
 <text x="64" y="604" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >3. Reserve threshold</text>
 <text x="64" y="625" font-size="15" font-weight="700" fill="#f2f6fa" text-anchor="start" >shifted slightly</text>
-<text x="304" y="604" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >The SOC level at which the</text>
-<text x="304" y="625" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >controller starts to</text>
-<text x="304" y="646" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >de-prioritise services moves.</text>
-<text x="574" y="604" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >De-prioritisation starts at a SOC</text>
-<text x="574" y="625" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >other than the declared one. The</text>
-<text x="574" y="646" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >drift check still passes, but</text>
-<text x="574" y="667" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >reserve behaviour is wrong.</text>
-<text x="864" y="604" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >No control crosses the reserve</text>
-<text x="864" y="625" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >boundary. Needed: a case that</text>
-<text x="864" y="646" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >crosses it, with an assertion of</text>
-<text x="864" y="667" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >the SOC at which the state</text>
-<text x="864" y="688" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >transition occurs.</text>
+<text x="304" y="604" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >Survived all 17 controls. No</text>
+<text x="304" y="625" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >control crosses the reserve</text>
+<text x="304" y="646" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >boundary.</text>
+<text x="574" y="604" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >De-prioritisation could start at a</text>
+<text x="574" y="625" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >SOC other than the declared one</text>
+<text x="574" y="646" font-size="14" font-weight="400" fill="#f2f6fa" text-anchor="start" >while the drift check still passes.</text>
+<text x="864" y="604" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >A case that crosses the reserve</text>
+<text x="864" y="625" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >boundary, asserting the SOC at</text>
+<text x="864" y="646" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >which the state transition occurs.</text>
 <text x="50" y="744" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >A fourth seeded change was behaviourally equivalent (another guard produced identical output), so it is not a coverage gap.</text>
 <text x="50" y="765" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >16 of the 19 non-equivalent seeded defects were caught. The original code matched an independent re-implementation exactly.</text>
 <text x="50" y="786" font-size="14" font-weight="400" fill="#aabed0" text-anchor="start" >All 17 original controls passed, but 2 were constants and 1 an identity, which cannot detect an implementation change.</text>

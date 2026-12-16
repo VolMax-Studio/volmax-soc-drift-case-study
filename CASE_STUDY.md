@@ -6,7 +6,7 @@ This is the full technical write-up. [README.md](README.md) is the two-minute ve
 
 A BESS acceptance test often asks whether net state-of-charge (SOC) drift over a long mission stays inside a tolerance. The evidence is usually a set of recorded quantities. This case study examines what such evidence can establish when the quantities share one current measurement. It uses a deliberately small synthetic model and an adversarial review of that model.
 
-1. Agreement between SOC, charge count and energy balance is not evidence of accuracy if all three are built from the same current signal.
+1. Agreement between SOC, charge count and energy balance is not evidence of accuracy if all three are built from the same current signal. They have different units and scales, so their errors are not numerically identical, but they share one error source and can move together.
 2. A constant current offset integrates into a drift error that grows with time. No comparison among those outputs can reveal it.
 3. A PASS is justified only if the whole uncertainty interval lies inside the tolerance and the assumptions behind the interval hold. When the interval overlaps the boundary, INDETERMINATE is the supported result.
 4. The way "declared DR events" are excluded can change a verdict on the same data.
@@ -39,8 +39,12 @@ The model and its controls were then reviewed adversarially. The review was AI-a
 ### Finding 1. Outputs that share a sensor agree for the wrong reason
 
 - **Examined:** which recorded quantities in a drift test depend on the same current measurement.
-- **Found:** in the model, the charge count, the current-integrating part of the BMS SOC and the energy balance all carry the same offset. They agree with each other and are wrong by the same amount.
-- **Why it matters:** a constant offset δ integrates into a drift error of δ · T / C_usable. It is linear in time and inversely proportional to usable capacity. A comparison between such outputs checks arithmetic consistency, not current accuracy.
+- **Found:** the charge count, the current-integrating part of the BMS SOC and the energy balance are all computed from the same measured current, so a constant offset δ enters each of them. They share one error source, the integral of δ over time, but their errors are not identical: they have different units and scale factors.
+  - Charge count: error δ · t, in A·h.
+  - BMS SOC: error δ · t / C_BMS, a fraction, where C_BMS is the capacity the BMS normalises by (often the nominal or configured capacity).
+  - Energy balance: error ∫ V(t) · δ dt, in Wh. This reduces to V · δ · t only if the voltage is constant; in general it depends on the voltage the offset current flows at.
+  - The synthetic model uses normalised charge accounting, so these unit differences do not arise in it. They matter in real systems.
+- **Why it matters:** drift expressed relative to usable capacity is ΔSOC = δ · T / C_usable: linear in time and inversely proportional to usable capacity. This equals the error in a BMS SOC only if C_BMS equals C_usable. If the BMS normalises by nominal capacity and usable capacity is smaller (for example 90% of nominal), the same charge error is a larger fraction of usable capacity than the BMS SOC shows, by the factor C_nominal / C_usable. A comparison between such outputs checks consistency, not current accuracy.
 - **Decision affected:** accepting "SOC, Coulomb count and energy balance agree" as evidence that drift is inside tolerance.
 - **What would address it:** at least one quantity that does not pass through the same sensor: a calibrated reference current channel (zero and span), an independent energy meter, or a zero-current rest check.
 - **Caveat:** real estimators also use voltage and temperature. The dependency is partial in real systems and has to be established for each system.
@@ -50,7 +54,7 @@ The model and its controls were then reviewed adversarially. The review was AI-a
 ### Finding 2. A verdict is justified only by the position of the whole interval
 
 - **Examined:** which verdicts are justified when the only unknown is a bounded constant offset.
-- **Found:** the reported drift carries an interval of half-width equal to the offset bound times the duration, divided by usable capacity. PASS is justified when the whole interval is inside the tolerance, FAIL when it is entirely outside, and INDETERMINATE when it overlaps the boundary. In the synthetic study, a narrow declared bound gave PASS and a wider one gave INDETERMINATE, because offsets inside the wider bound were compatible with both outcomes.
+- **Found:** the reported drift, expressed relative to usable capacity, carries an interval of half-width equal to the offset bound times the duration, divided by usable capacity. PASS is justified when the whole interval is inside the tolerance, FAIL when it is entirely outside, and INDETERMINATE when it overlaps the boundary. In the synthetic study, a narrow declared bound gave PASS and a wider one gave INDETERMINATE, because offsets inside the wider bound were compatible with both outcomes.
 - **Why it matters:** this turns a sensor specification into a decision rule. If the half-width is larger than the margin to the tolerance, the test cannot be conclusive however carefully it is run.
 - **Decision affected:** whether a given test, with the given instrumentation, can produce a conclusive PASS at all, and whether to report INDETERMINATE instead of forcing a verdict.
 - **What would address it:** compute the interval before the test. If it is too wide, add independent evidence rather than repeat the test.
@@ -69,9 +73,9 @@ The model and its controls were then reviewed adversarially. The review was AI-a
 
 - **Examined:** how the choice of excluded DR energy and its time window affects the verdict.
 - **Found:** on the same synthetic trace the verdict was PASS when the delivered DR energy was excluded, and FAIL when the requested energy was excluded or when nothing was excluded. Separately, when the declared DR windows were displaced by a few minutes in one direction, the verdict became a false FAIL.
-- **Why it matters:** the excluded energy is of the same order as the tolerance, so the convention decides the outcome. The wording of the criterion leaves room for several conventions.
+- **Why it matters:** the excluded energy is of the same order as the tolerance, so the convention decides the outcome. As paraphrased here, the criterion does not say which convention applies; the full specification may.
 - **Decision affected:** how the event log and the energy balance table are built, and what counts as "declared".
-- **What would address it:** define excluded energy as measured delivered energy inside time-synchronised event windows, check that measurement and event-log timestamps agree, and state the convention in the report.
+- **What would address it:** agree the convention with the owner of the applicable test specification before the test, and state it in the report. One candidate convention is to exclude the measured delivered DR energy inside time-synchronised event windows, and to check that measurement and event-log timestamps agree. This is an engineering proposal, not a universal requirement: the specification may define it differently. Where the convention is not settled, report the verdict under the alternatives as well.
 
 ![Seeded defects](assets/fig3-seeded-defects.png)
 
@@ -81,11 +85,13 @@ The model and its controls were then reviewed adversarially. The review was AI-a
 - **Found:** 16 were caught. Three non-equivalent defects were not, and a fourth was behaviourally equivalent to the original. The three are in the table above and in Figure 3. They are **deliberately seeded defects. They are not defects found in the original implementation**, which matched an independent re-implementation exactly. Of the 17 controls, 2 were constants and 1 was an identity.
 - **Why it matters:** "all controls pass" was offered as support for correctness. Controls that compare labels instead of magnitudes, or that use a tolerance wider than the effect they should detect, pass whether the code is right or not.
 
-| Seeded defect | Consequence for the decision | Missing test coverage |
-|---|---|---|
-| Capacity normalisation removed from the interval half-width | Interval too narrow, so an INDETERMINATE case can be reported as PASS | Assert interval width against a hand calculation, with usable capacity different from nominal |
-| Different integration rule (left-hand sum instead of trapezoid) | Negligible on slowly varying 1-minute data; material for coarse sampling or fast ramps | Tolerance derived from the required accuracy, plus a ramped input where the rules differ |
-| Reserve threshold shifted slightly | De-prioritisation starts at the wrong SOC while the drift check still passes | A case that crosses the reserve boundary, asserting the SOC at which the transition occurs |
+Observed results are what the mutation test recorded. Potential consequences are reasoning about other conditions and were not observed.
+
+| Seeded defect | Observed in the mutation test | Potential consequence under other conditions (not observed) | Missing test coverage |
+|---|---|---|---|
+| Capacity normalisation removed from the interval half-width | Survived all 17 controls. The controls compared verdict labels, not interval endpoints | Interval narrower than it should be when usable capacity is below the reference value, so an INDETERMINATE case could be reported as PASS | Assert interval width against a hand calculation, with usable capacity different from nominal |
+| Different integration rule (left-hand sum instead of trapezoid) | Survived all 17 controls. The effect on the real-data reproduction was smaller than the control tolerance; no wrong verdict was observed | Could matter for coarse sampling or fast power ramps such as AI-load buffering | Tolerance derived from the required accuracy, plus a ramped input where the rules differ |
+| Reserve threshold shifted slightly | Survived all 17 controls. No control crosses the reserve boundary | De-prioritisation could start at a SOC other than the declared one while the drift check still passes | A case that crosses the reserve boundary, asserting the SOC at which the transition occurs |
 
 - **Decision affected:** how much trust to place in an automated acceptance-calculation script or test bench.
 - **What would address it:** a seeded-defect check of the script itself, assertions on intermediate quantities, tolerances derived from the required accuracy, and no constant or identity checks counted as controls.
@@ -98,12 +104,12 @@ The model and its controls were then reviewed adversarially. The review was AI-a
 | 2. Interval versus tolerance | Can this test, with this instrumentation, give a conclusive PASS? Is the current accuracy stated as percent of reading or of full scale? | Compute the interval before the test. Resolve the basis of the accuracy figure. Log the zero-current offset before and after |
 | 3. Conditional PASS | What does my PASS rest on? | Write the assumption list. Measure usable capacity at test conditions. Report PASS as conditional |
 | 3. Drift is not window or reserve | Does a drift PASS say anything about the SOC window or the reserve? | Independent absolute SOC anchor, and separate checks for window and reserve |
-| 4. DR exclusion | What exactly is excluded as a declared DR event? | Delivered, measured energy in time-synchronised windows. State the convention and show the alternatives |
+| 4. DR exclusion | What exactly is excluded as a declared DR event, and does the applicable specification say? | Agree the convention with the specification owner. One candidate: delivered, measured energy in time-synchronised windows. State the convention and show the alternatives |
 | 5. Weak controls | Would my verification script notice if it were subtly wrong? | Seeded-defect check. Assert intermediate quantities and boundary cases. Remove constant and identity controls |
 
-**Illustrative arithmetic, not a parameter of this study.** An offset of 0.05% of rated current (0.0005 C) integrates over 24 hours to 0.0005 × 24 = 1.2% of nominal capacity. If usable capacity is 90% of nominal, that is about 1.3% of usable capacity, more than a quarter of a ±5% budget, from an error nobody saw.
+**Illustrative arithmetic, not a parameter of this study.** Here 1 C is the current that would charge or discharge the nominal capacity in one hour (for a 100 Ah battery, 1 C is 100 A). An offset of 0.0005 C, which is 0.05% of the 1 C current, that persists unchanged for 24 hours integrates to 0.0005 × 24 = 0.012 of nominal capacity, 1.2%. If usable capacity is 90% of nominal, that is about 1.3% of usable capacity, more than a quarter of a ±5% budget, from an error nobody saw.
 
-Whether an accuracy figure is a percentage of reading or of full scale decides whether it can behave as an offset. A gain-type error, which scales with current, mostly cancels in a charge-discharge mission. In the synthetic mission a gain error of about 0.2% of reading moved net drift negligibly.
+Whether an accuracy figure is a percentage of reading or of full scale decides whether it can behave as an offset. A gain error g scales the measured current, so the integrated error is g times the signed integral of the true current, that is, g times the net charge transferred over the mission. How much of it cancels therefore depends on the signed current integral and on the mission profile: a mission that ends near its starting SOC has a small net charge and the gain error largely cancels, while a mission with a large net charge or discharge, or a gain that differs between charge and discharge directions, does not cancel in the same way. In the synthetic mission a gain error of about 0.2% of reading moved net drift negligibly; that is a result for that mission only.
 
 ## 6. What was checked and held
 
